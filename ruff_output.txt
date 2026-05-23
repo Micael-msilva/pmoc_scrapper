@@ -1,0 +1,1067 @@
+app/collectors/diario_oficial.py:91:101: E501 Line too long (105 > 100)
+   |
+89 |         return "\n".join(pages)
+90 | 
+91 |     def _extract_mentions(self, text: str, pdf_url: str, publication_date: date) -> list[dict[str, Any]]:
+   |                                                                                                     ^^^^^ E501
+92 |         mentions: list[dict[str, Any]] = []
+93 |         for match in re.finditer(r"(Vigilância Sanitária|notificação|auto de infração|embargo)", text, flags=re.IGNORECASE):
+   |
+
+app/collectors/diario_oficial.py:93:101: E501 Line too long (124 > 100)
+   |
+91 |     def _extract_mentions(self, text: str, pdf_url: str, publication_date: date) -> list[dict[str, Any]]:
+92 |         mentions: list[dict[str, Any]] = []
+93 |         for match in re.finditer(r"(Vigilância Sanitária|notificação|auto de infração|embargo)", text, flags=re.IGNORECASE):
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^ E501
+94 |             snippet = self._window(text, match.start(), match.end())
+95 |             mentions.append(self._build_mention(snippet, pdf_url, publication_date))
+   |
+
+app/collectors/diario_oficial.py:110:101: E501 Line too long (113 > 100)
+    |
+109 |     def _guess_name(self, snippet: str) -> str | None:
+110 |         match = re.search(r"([A-ZÁÉÍÓÚÃÕÇ][\wÁÉÍÓÚÃÕÇ\-\.]+(?:\s+[A-ZÁÉÍÓÚÃÕÇ][\wÁÉÍÓÚÃÕÇ\-\.]+){0,4})", snippet)
+    |                                                                                                     ^^^^^^^^^^^^^ E501
+111 |         return match.group(1) if match else None
+    |
+
+app/collectors/google_maps.py:19:101: E501 Line too long (108 > 100)
+   |
+18 |     USER_AGENTS = [
+19 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+   |                                                                                                     ^^^^^^^^ E501
+20 |         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+21 |         "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+   |
+
+app/collectors/google_maps.py:20:101: E501 Line too long (118 > 100)
+   |
+18 |     USER_AGENTS = [
+19 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+20 |         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^ E501
+21 |         "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+22 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36",
+   |
+
+app/collectors/google_maps.py:21:101: E501 Line too long (125 > 100)
+   |
+19 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+20 |         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+21 |         "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+22 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36",
+23 |         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+   |
+
+app/collectors/google_maps.py:22:101: E501 Line too long (108 > 100)
+   |
+20 |         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+21 |         "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+22 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36",
+   |                                                                                                     ^^^^^^^^ E501
+23 |         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+24 |     ]
+   |
+
+app/collectors/google_maps.py:23:101: E501 Line too long (146 > 100)
+   |
+21 |         "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+22 |         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36",
+23 |         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+24 |     ]
+   |
+
+app/collectors/google_maps.py:29:101: E501 Line too long (101 > 100)
+   |
+27 |         super().__init__(job_name="collect_google_maps")
+28 |         self.city = city
+29 |         self.categories = ["hotéis", "clínicas", "academias", "escolas", "laboratórios", "hospitais"]
+   |                                                                                                     ^ E501
+30 | 
+31 |     @with_collector_logging
+   |
+
+app/collectors/google_maps.py:63:101: E501 Line too long (115 > 100)
+   |
+62 |         elements = await page.locator('a[href*="/maps/place/"]').all()
+63 |         return [await element.get_attribute("href") for element in elements if await element.get_attribute("href")]
+   |                                                                                                     ^^^^^^^^^^^^^^^ E501
+64 | 
+65 |     async def _collect_place(self, page: Any, link: str, category: str) -> dict[str, Any]:
+   |
+
+app/collectors/pipeline.py:66:101: E501 Line too long (111 > 100)
+   |
+66 | async def _merge_brasil_api_data(raw_record: dict[str, Any], brasil_api: BrasilAPICollector) -> dict[str, Any]:
+   |                                                                                                     ^^^^^^^^^^^ E501
+67 |     """Merge Google Maps data with BrasilAPI enrichment when a CNPJ is available."""
+   |
+
+app/collectors/pipeline.py:76:101: E501 Line too long (119 > 100)
+   |
+76 | async def _persist_reviews(session: AsyncSession, establishment: Establishment, reviews: list[dict[str, Any]]) -> None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^ E501
+77 |     """Persist collected reviews for an establishment."""
+   |
+
+app/collectors/visa_foz.py:5:8: F401 [*] `re` imported but unused
+  |
+3 | from __future__ import annotations
+4 | 
+5 | import re
+  |        ^^ F401
+6 | from datetime import date
+7 | from typing import Any
+  |
+  = help: Remove unused import: `re`
+
+app/collectors/visa_foz.py:52:101: E501 Line too long (103 > 100)
+   |
+50 |         return await self._fetch_html_with_client(self._client, url, dynamic)
+51 | 
+52 |     async def _fetch_html_with_client(self, client: httpx.AsyncClient, url: str, dynamic: bool) -> str:
+   |                                                                                                     ^^^ E501
+53 |         response = await client.get(url)
+54 |         response.raise_for_status()
+   |
+
+app/collectors/visa_foz.py:89:101: E501 Line too long (104 > 100)
+   |
+87 |         return {
+88 |             "nome_estabelecimento": self._extract_value(item, ["data-name", "data-establishment"]),
+89 |             "tipo": self._extract_value(item, ["data-tipo", "data-type"]) or self._guess_type(raw_text),
+   |                                                                                                     ^^^^ E501
+90 |             "texto": raw_text,
+91 |             "data_publicacao": self._parse_date(self._extract_value(item, ["data-date", "data-publicacao"])),
+   |
+
+app/collectors/visa_foz.py:91:101: E501 Line too long (109 > 100)
+   |
+89 |             "tipo": self._extract_value(item, ["data-tipo", "data-type"]) or self._guess_type(raw_text),
+90 |             "texto": raw_text,
+91 |             "data_publicacao": self._parse_date(self._extract_value(item, ["data-date", "data-publicacao"])),
+   |                                                                                                     ^^^^^^^^^ E501
+92 |             "url_referencia": self._extract_value(item, ["data-url", "href"]) or url,
+93 |             "fonte": source_name,
+   |
+
+app/db/models.py:57:101: E501 Line too long (110 > 100)
+   |
+55 |     )
+56 | 
+57 |     reviews: Mapped[list[Review]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |                                                                                                     ^^^^^^^^^^ E501
+58 |     official_mentions: Mapped[list[OfficialMention]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+59 |     signals: Mapped[list[Signal]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |
+
+app/db/models.py:58:101: E501 Line too long (129 > 100)
+   |
+57 |     reviews: Mapped[list[Review]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+58 |     official_mentions: Mapped[list[OfficialMention]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+59 |     signals: Mapped[list[Signal]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+60 |     scores: Mapped[list[Score]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |
+
+app/db/models.py:59:101: E501 Line too long (110 > 100)
+   |
+57 |     reviews: Mapped[list[Review]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+58 |     official_mentions: Mapped[list[OfficialMention]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+59 |     signals: Mapped[list[Signal]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |                                                                                                     ^^^^^^^^^^ E501
+60 |     scores: Mapped[list[Score]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+61 |     lead_exports: Mapped[list[LeadExport]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |
+
+app/db/models.py:60:101: E501 Line too long (108 > 100)
+   |
+58 |     official_mentions: Mapped[list[OfficialMention]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+59 |     signals: Mapped[list[Signal]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+60 |     scores: Mapped[list[Score]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |                                                                                                     ^^^^^^^^ E501
+61 |     lead_exports: Mapped[list[LeadExport]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |
+
+app/db/models.py:61:101: E501 Line too long (119 > 100)
+   |
+59 |     signals: Mapped[list[Signal]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+60 |     scores: Mapped[list[Score]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+61 |     lead_exports: Mapped[list[LeadExport]] = relationship(back_populates="establishment", cascade="all, delete-orphan")
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^ E501
+62 | 
+63 |     __table_args__ = (
+   |
+
+app/db/models.py:90:101: E501 Line too long (102 > 100)
+   |
+88 |     __table_args__ = (
+89 |         Index("idx_reviews_establishment", "establishment_id"),
+90 |         Index("idx_reviews_texto_fts", func.to_tsvector("portuguese", texto), postgresql_using="gin"),
+   |                                                                                                     ^^ E501
+91 |     )
+   |
+
+app/db/models.py:153:101: E501 Line too long (111 > 100)
+    |
+152 |     establishment: Mapped[Establishment] = relationship(back_populates="scores")
+153 |     lead_exports: Mapped[list[LeadExport]] = relationship(back_populates="score", cascade="all, delete-orphan")
+    |                                                                                                     ^^^^^^^^^^^ E501
+154 | 
+155 |     __table_args__ = (
+    |
+
+app/db/models.py:177:101: E501 Line too long (117 > 100)
+    |
+175 |     canal: Mapped[str] = mapped_column(TEXT, nullable=False)
+176 |     status: Mapped[str] = mapped_column(TEXT, nullable=False)
+177 |     exported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    |                                                                                                     ^^^^^^^^^^^^^^^^^ E501
+178 | 
+179 |     establishment: Mapped[Establishment] = relationship(back_populates="lead_exports")
+    |
+
+app/exporters/pipeline.py:38:26: UP017 [*] Use `datetime.UTC` alias
+   |
+36 | def _build_output_path(cidade: str, formato: str) -> Path:
+37 |     safe_city = unidecode(cidade).lower().replace(" ", "_")
+38 |     today = datetime.now(timezone.utc).date().isoformat()
+   |                          ^^^^^^^^^^^^ UP017
+39 |     suffix = "txt" if formato == "txt" else "csv"
+40 |     return Path("outputs") / f"leads_{safe_city}_{today}.{suffix}"
+   |
+   = help: Convert to `datetime.UTC` alias
+
+app/exporters/txt.py:8:23: F401 [*] `unidecode.unidecode` imported but unused
+  |
+6 | from pathlib import Path
+7 | 
+8 | from unidecode import unidecode
+  |                       ^^^^^^^^^ F401
+  |
+  = help: Remove unused import: `unidecode.unidecode`
+
+app/exporters/txt.py:33:37: UP017 [*] Use `datetime.UTC` alias
+   |
+31 |         total_criticos = sum(1 for lead in leads if lead.get("nivel_risco") == "critico")
+32 |         total_altos = sum(1 for lead in leads if lead.get("nivel_risco") == "alto")
+33 |         generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S %Z")
+   |                                     ^^^^^^^^^^^^ UP017
+34 |         return "\n".join(
+35 |             [
+   |
+   = help: Convert to `datetime.UTC` alias
+
+app/main.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Application entrypoint for the PMOC Intelligence Engine."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | import asyncio
+ 6 | | import logging
+ 7 | | import os
+ 8 | | import signal
+ 9 | | from pathlib import Path
+10 | | 
+11 | | import structlog
+12 | | from alembic import command
+13 | | from alembic.config import Config
+14 | | from structlog.dev import ConsoleRenderer
+15 | | from structlog.processors import JSONRenderer, TimeStamper, add_log_level, format_exc_info, StackInfoRenderer
+16 | | 
+17 | | from app.config import get_settings
+18 | | from app.scheduler.setup import configure_scheduler
+19 | | 
+20 | | 
+21 | | def _configure_logging() -> None:
+   | |_^ I001
+22 |       level = getattr(logging, get_settings().LOG_LEVEL.upper(), logging.INFO)
+23 |       logging.basicConfig(level=level, format="%(message)s")
+   |
+   = help: Organize imports
+
+app/main.py:15:101: E501 Line too long (109 > 100)
+   |
+13 | from alembic.config import Config
+14 | from structlog.dev import ConsoleRenderer
+15 | from structlog.processors import JSONRenderer, TimeStamper, add_log_level, format_exc_info, StackInfoRenderer
+   |                                                                                                     ^^^^^^^^^ E501
+16 | 
+17 | from app.config import get_settings
+   |
+
+app/main.py:24:101: E501 Line too long (135 > 100)
+   |
+22 |     level = getattr(logging, get_settings().LOG_LEVEL.upper(), logging.INFO)
+23 |     logging.basicConfig(level=level, format="%(message)s")
+24 |     processors = [structlog.contextvars.merge_contextvars, add_log_level, StackInfoRenderer(), format_exc_info, TimeStamper(fmt="iso")]
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+25 |     renderer = ConsoleRenderer(colors=True) if os.getenv("APP_ENV", "production").lower() == "dev" else JSONRenderer()
+26 |     structlog.configure(
+   |
+
+app/main.py:25:101: E501 Line too long (118 > 100)
+   |
+23 |     logging.basicConfig(level=level, format="%(message)s")
+24 |     processors = [structlog.contextvars.merge_contextvars, add_log_level, StackInfoRenderer(), format_exc_info, TimeStamper(fmt="iso")]
+25 |     renderer = ConsoleRenderer(colors=True) if os.getenv("APP_ENV", "production").lower() == "dev" else JSONRenderer()
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^ E501
+26 |     structlog.configure(
+27 |         processors=processors + [renderer],
+   |
+
+app/normalizers/dedup.py:95:101: E501 Line too long (101 > 100)
+   |
+94 |         raw_score = fuzz.token_set_ratio(left, right)
+95 |         reduced_score = fuzz.token_set_ratio(self._comparison_key(left), self._comparison_key(right))
+   |                                                                                                     ^ E501
+96 |         return max(raw_score, reduced_score)
+   |
+
+app/normalizers/pipeline.py:61:44: UP017 [*] Use `datetime.UTC` alias
+   |
+59 |     if existing is not None:
+60 |         _update_existing(existing, payload)
+61 |         existing.updated_at = datetime.now(timezone.utc)
+   |                                            ^^^^^^^^^^^^ UP017
+62 |         await session.commit()
+63 |         await session.refresh(existing)
+   |
+   = help: Convert to `datetime.UTC` alias
+
+app/scheduler/jobs.py:5:29: F401 [*] `collections.abc.AsyncIterator` imported but unused
+  |
+3 | from __future__ import annotations
+4 | 
+5 | from collections.abc import AsyncIterator
+  |                             ^^^^^^^^^^^^^ F401
+6 | from contextlib import asynccontextmanager
+7 | from datetime import date, datetime, timezone
+  |
+  = help: Remove unused import: `collections.abc.AsyncIterator`
+
+app/scheduler/jobs.py:6:24: F401 [*] `contextlib.asynccontextmanager` imported but unused
+  |
+5 | from collections.abc import AsyncIterator
+6 | from contextlib import asynccontextmanager
+  |                        ^^^^^^^^^^^^^^^^^^^ F401
+7 | from datetime import date, datetime, timezone
+8 | from uuid import UUID
+  |
+  = help: Remove unused import: `contextlib.asynccontextmanager`
+
+app/scheduler/jobs.py:7:22: F401 [*] `datetime.date` imported but unused
+  |
+5 | from collections.abc import AsyncIterator
+6 | from contextlib import asynccontextmanager
+7 | from datetime import date, datetime, timezone
+  |                      ^^^^ F401
+8 | from uuid import UUID
+  |
+  = help: Remove unused import
+
+app/scheduler/jobs.py:7:28: F401 [*] `datetime.datetime` imported but unused
+  |
+5 | from collections.abc import AsyncIterator
+6 | from contextlib import asynccontextmanager
+7 | from datetime import date, datetime, timezone
+  |                            ^^^^^^^^ F401
+8 | from uuid import UUID
+  |
+  = help: Remove unused import
+
+app/scheduler/jobs.py:7:38: F401 [*] `datetime.timezone` imported but unused
+  |
+5 | from collections.abc import AsyncIterator
+6 | from contextlib import asynccontextmanager
+7 | from datetime import date, datetime, timezone
+  |                                      ^^^^^^^^ F401
+8 | from uuid import UUID
+  |
+  = help: Remove unused import
+
+app/scheduler/jobs.py:14:24: F401 [*] `app.config.get_settings` imported but unused
+   |
+13 | from app.collectors.pipeline import run_collection
+14 | from app.config import get_settings
+   |                        ^^^^^^^^^^^^ F401
+15 | from app.db import get_session
+16 | from app.db.models import Establishment, Signal
+   |
+   = help: Remove unused import: `app.config.get_settings`
+
+app/scheduler/jobs.py:16:27: F401 [*] `app.db.models.Establishment` imported but unused
+   |
+14 | from app.config import get_settings
+15 | from app.db import get_session
+16 | from app.db.models import Establishment, Signal
+   |                           ^^^^^^^^^^^^^ F401
+17 | from app.exporters.pipeline import run_export
+18 | from app.scoring.pipeline import run_scoring
+   |
+   = help: Remove unused import: `app.db.models.Establishment`
+
+app/scheduler/jobs.py:63:22: F821 Undefined name `_score_establishments`
+   |
+61 |     async with get_session() as session:
+62 |         establishment_ids = await _establishment_ids_with_signals(session)
+63 |         return await _score_establishments(session, establishment_ids)
+   |                      ^^^^^^^^^^^^^^^^^^^^^ F821
+   |
+
+app/scheduler/jobs.py:93:101: E501 Line too long (105 > 100)
+   |
+91 |         except Exception as error:
+92 |             stats["errors"] += 1
+93 |             logger.error("signal_stage_failed", establishment_id=str(establishment_id), error=str(error))
+   |                                                                                                     ^^^^^ E501
+94 |             continue
+95 |         stats["total_signals"] += len(signals)
+   |
+
+app/scheduler/jobs.py:107:101: E501 Line too long (106 > 100)
+    |
+105 |         except Exception as error:
+106 |             stats["errors"] += 1
+107 |             logger.error("scoring_stage_failed", establishment_id=str(establishment_id), error=str(error))
+    |                                                                                                     ^^^^^^ E501
+    |
+
+app/scheduler/jobs.py:126:101: E501 Line too long (101 > 100)
+    |
+125 | async def _load_signals(session, establishment_id: UUID) -> list[Signal]:
+126 |     result = await session.execute(select(Signal).where(Signal.establishment_id == establishment_id))
+    |                                                                                                     ^ E501
+127 |     return list(result.scalars().all())
+    |
+
+app/scheduler/jobs.py:131:101: E501 Line too long (141 > 100)
+    |
+130 | def _empty_stats() -> dict[str, int]:
+131 |     return {"total_collected": 0, "total_new": 0, "total_updated": 0, "total_signals": 0, "total_scores": 0, "total_exports": 0, "errors": 0}
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+    |
+
+app/scheduler/setup.py:23:101: E501 Line too long (145 > 100)
+   |
+22 |     scheduler = AsyncIOScheduler(timezone=ZoneInfo("America/Sao_Paulo"))
+23 |     scheduler.add_job(collect_google_maps_job, CronTrigger(day_of_week="mon", hour=2, minute=0), id="collect_google_maps", replace_existing=True)
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+24 |     scheduler.add_job(run_visa_collection_job, CronTrigger(hour=3, minute=0), id="run_visa_collection", replace_existing=True)
+25 |     scheduler.add_job(run_normalization_job, CronTrigger(hour=4, minute=0), id="run_normalization", replace_existing=True)
+   |
+
+app/scheduler/setup.py:24:101: E501 Line too long (126 > 100)
+   |
+22 |     scheduler = AsyncIOScheduler(timezone=ZoneInfo("America/Sao_Paulo"))
+23 |     scheduler.add_job(collect_google_maps_job, CronTrigger(day_of_week="mon", hour=2, minute=0), id="collect_google_maps", replace_existing=True)
+24 |     scheduler.add_job(run_visa_collection_job, CronTrigger(hour=3, minute=0), id="run_visa_collection", replace_existing=True)
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+25 |     scheduler.add_job(run_normalization_job, CronTrigger(hour=4, minute=0), id="run_normalization", replace_existing=True)
+26 |     scheduler.add_job(run_scoring_job, CronTrigger(hour=5, minute=0), id="run_scoring_job", replace_existing=True)
+   |
+
+app/scheduler/setup.py:25:101: E501 Line too long (122 > 100)
+   |
+23 |     scheduler.add_job(collect_google_maps_job, CronTrigger(day_of_week="mon", hour=2, minute=0), id="collect_google_maps", replace_existing=True)
+24 |     scheduler.add_job(run_visa_collection_job, CronTrigger(hour=3, minute=0), id="run_visa_collection", replace_existing=True)
+25 |     scheduler.add_job(run_normalization_job, CronTrigger(hour=4, minute=0), id="run_normalization", replace_existing=True)
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^ E501
+26 |     scheduler.add_job(run_scoring_job, CronTrigger(hour=5, minute=0), id="run_scoring_job", replace_existing=True)
+27 |     scheduler.add_job(export_leads_job, CronTrigger(hour=6, minute=0), id="export_leads", replace_existing=True)
+   |
+
+app/scheduler/setup.py:26:101: E501 Line too long (114 > 100)
+   |
+24 |     scheduler.add_job(run_visa_collection_job, CronTrigger(hour=3, minute=0), id="run_visa_collection", replace_existing=True)
+25 |     scheduler.add_job(run_normalization_job, CronTrigger(hour=4, minute=0), id="run_normalization", replace_existing=True)
+26 |     scheduler.add_job(run_scoring_job, CronTrigger(hour=5, minute=0), id="run_scoring_job", replace_existing=True)
+   |                                                                                                     ^^^^^^^^^^^^^^ E501
+27 |     scheduler.add_job(export_leads_job, CronTrigger(hour=6, minute=0), id="export_leads", replace_existing=True)
+28 |     return scheduler
+   |
+
+app/scheduler/setup.py:27:101: E501 Line too long (112 > 100)
+   |
+25 |     scheduler.add_job(run_normalization_job, CronTrigger(hour=4, minute=0), id="run_normalization", replace_existing=True)
+26 |     scheduler.add_job(run_scoring_job, CronTrigger(hour=5, minute=0), id="run_scoring_job", replace_existing=True)
+27 |     scheduler.add_job(export_leads_job, CronTrigger(hour=6, minute=0), id="export_leads", replace_existing=True)
+   |                                                                                                     ^^^^^^^^^^^^ E501
+28 |     return scheduler
+   |
+
+app/scoring/engine.py:58:101: E501 Line too long (126 > 100)
+   |
+57 |     def _format_signal_lines(self, signals: list[Signal]) -> list[str]:
+58 |         return [f"  (+{signal.peso}) {signal.descricao or signal.tipo}" for signal in signals] or ["  Nenhum sinal detectado"]
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+   |
+
+app/scoring/pipeline.py:48:101: E501 Line too long (101 > 100)
+   |
+47 | async def _load_establishment(session: AsyncSession, establishment_id: UUID) -> Establishment:
+48 |     result = await session.execute(select(Establishment).where(Establishment.id == establishment_id))
+   |                                                                                                     ^ E501
+49 |     establishment = result.scalars().first()
+50 |     if establishment is None:
+   |
+
+app/scoring/pipeline.py:56:101: E501 Line too long (101 > 100)
+   |
+55 | async def _load_signals(session: AsyncSession, establishment_id: UUID) -> list[Signal]:
+56 |     result = await session.execute(select(Signal).where(Signal.establishment_id == establishment_id))
+   |                                                                                                     ^ E501
+57 |     return list(result.scalars().all())
+   |
+
+app/scoring/ranking.py:48:101: E501 Line too long (116 > 100)
+   |
+46 |         .cte("ranked_scores")
+47 |     )
+48 |     return select(ranked.c.score_id, ranked.c.establishment_id).where(ranked.c.row_number == 1).cte("latest_scores")
+   |                                                                                                     ^^^^^^^^^^^^^^^^ E501
+   |
+
+app/signals/catalog.py:26:101: E501 Line too long (101 > 100)
+   |
+24 |         "Review com menção negativa à climatização",
+25 |     ),
+26 |     "notificacao_visa_30d": SignalDefinition("notificacao_visa_30d", 40, "Notificação VISA recente"),
+   |                                                                                                     ^ E501
+27 |     "notificacao_visa_historica": SignalDefinition(
+28 |         "notificacao_visa_historica",
+   |
+
+app/signals/catalog.py:38:101: E501 Line too long (112 > 100)
+   |
+36 |     ),
+37 |     "regiao_turistica": SignalDefinition("regiao_turistica", 10, "Localizado em região turística"),
+38 |     "estabelecimento_grande": SignalDefinition("estabelecimento_grande", 10, "Estabelecimento de grande porte"),
+   |                                                                                                     ^^^^^^^^^^^^ E501
+39 |     "evidencia_pmoc_encontrada": SignalDefinition(
+40 |         "evidencia_pmoc_encontrada",
+   |
+
+app/signals/detectors.py:5:28: F401 [*] `datetime.datetime` imported but unused
+  |
+3 | from __future__ import annotations
+4 | 
+5 | from datetime import date, datetime, timedelta, timezone
+  |                            ^^^^^^^^ F401
+6 | 
+7 | from app.db.models import Establishment, OfficialMention, Review, Signal
+  |
+  = help: Remove unused import
+
+app/signals/detectors.py:5:49: F401 [*] `datetime.timezone` imported but unused
+  |
+3 | from __future__ import annotations
+4 | 
+5 | from datetime import date, datetime, timedelta, timezone
+  |                                                 ^^^^^^^^ F401
+6 | 
+7 | from app.db.models import Establishment, OfficialMention, Review, Signal
+  |
+  = help: Remove unused import
+
+app/signals/detectors.py:23:101: E501 Line too long (125 > 100)
+   |
+23 | def detect_cnae_saude(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+24 |     """Detect healthcare-related CNAEs."""
+   |
+
+app/signals/detectors.py:28:101: E501 Line too long (105 > 100)
+   |
+26 |     cnae = establishment.cnae_principal or ""
+27 |     if cnae.startswith(("86", "87")):
+28 |         return _build_signal(establishment.id, "cnae_saude", cnae, "CNAE da área da saúde", "cnae", 0.95)
+   |                                                                                                     ^^^^^ E501
+29 |     return None
+   |
+
+app/signals/detectors.py:32:101: E501 Line too long (130 > 100)
+   |
+32 | def detect_cnae_hospedagem(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+33 |     """Detect hospitality-related CNAEs."""
+   |
+
+app/signals/detectors.py:37:101: E501 Line too long (107 > 100)
+   |
+35 |     cnae = establishment.cnae_principal or ""
+36 |     if cnae.startswith(("5510", "5590")):
+37 |         return _build_signal(establishment.id, "cnae_hospedagem", cnae, "CNAE de hospedagem", "cnae", 0.95)
+   |                                                                                                     ^^^^^^^ E501
+38 |     return None
+   |
+
+app/signals/detectors.py:41:101: E501 Line too long (128 > 100)
+   |
+41 | def detect_cnae_educacao(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+42 |     """Detect education-related CNAEs."""
+   |
+
+app/signals/detectors.py:46:101: E501 Line too long (111 > 100)
+   |
+44 |     cnae = establishment.cnae_principal or ""
+45 |     if cnae.startswith("85"):
+46 |         return _build_signal(establishment.id, "cnae_educacao", cnae, "CNAE da área da educação", "cnae", 0.95)
+   |                                                                                                     ^^^^^^^^^^^ E501
+47 |     return None
+   |
+
+app/signals/detectors.py:50:101: E501 Line too long (134 > 100)
+   |
+50 | def detect_review_climatizacao(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+51 |     """Detect negative climatization mentions in reviews."""
+   |
+
+app/signals/detectors.py:68:101: E501 Line too long (135 > 100)
+   |
+68 | def detect_notificacao_visa_30d(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+69 |     """Detect official mentions in the last 30 days."""
+   |
+
+app/signals/detectors.py:85:101: E501 Line too long (141 > 100)
+   |
+85 | def detect_notificacao_visa_historica(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+86 |     """Detect official mentions older than 30 days."""
+   |
+
+app/signals/detectors.py:102:101: E501 Line too long (128 > 100)
+    |
+102 | def detect_ausencia_pmoc(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+103 |     """Detect absence of public evidence mentioning PMOC."""
+    |
+
+app/signals/detectors.py:123:101: E501 Line too long (131 > 100)
+    |
+123 | def detect_regiao_turistica(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+124 |     """Detect establishments located in strategic tourist areas."""
+    |
+
+app/signals/detectors.py:128:101: E501 Line too long (123 > 100)
+    |
+126 |     bairro = (establishment.bairro or "").lower().strip()
+127 |     if bairro in _REGION_KEYWORDS:
+128 |         return _build_signal(establishment.id, "regiao_turistica", bairro, "Localizado em região turística", "config", 0.8)
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^ E501
+129 |     return None
+    |
+
+app/signals/detectors.py:132:101: E501 Line too long (137 > 100)
+    |
+132 | def detect_estabelecimento_grande(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+133 |     """Detect establishments with more than 50 reviews or large-structure wording."""
+    |
+
+app/signals/detectors.py:156:101: E501 Line too long (140 > 100)
+    |
+156 | def detect_evidencia_pmoc_encontrada(establishment: Establishment, reviews: list[Review], mentions: list[OfficialMention]) -> Signal | None:
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+157 |     """Detect explicit PMOC evidence in the public data."""
+    |
+
+app/signals/detectors.py:160:101: E501 Line too long (141 > 100)
+    |
+159 |     if _contains_pmoc(establishment.site):
+160 |         return _build_signal(establishment.id, "evidencia_pmoc_encontrada", establishment.site or "", "PMOC encontrado no site", "site", 1.0)
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+161 |     for review in reviews:
+162 |         if _contains_pmoc(review.texto):
+    |
+
+app/signals/detectors.py:163:101: E501 Line too long (144 > 100)
+    |
+161 |     for review in reviews:
+162 |         if _contains_pmoc(review.texto):
+163 |             return _build_signal(establishment.id, "evidencia_pmoc_encontrada", review.texto or "", "PMOC encontrado em review", "reviews", 1.0)
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+164 |     for mention in mentions:
+165 |         if _contains_pmoc(mention.texto):
+    |
+
+app/signals/detectors.py:166:101: E501 Line too long (157 > 100)
+    |
+164 |     for mention in mentions:
+165 |         if _contains_pmoc(mention.texto):
+166 |             return _build_signal(establishment.id, "evidencia_pmoc_encontrada", mention.texto or "", "PMOC encontrado em menção oficial", mention.fonte, 1.0)
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+167 |     return None
+    |
+
+app/signals/detectors.py:174:101: E501 Line too long (103 > 100)
+    |
+174 | def _contains_large_structure_keywords(reviews: list[Review], mentions: list[OfficialMention]) -> bool:
+    |                                                                                                     ^^^ E501
+175 |     for record in reviews + mentions:
+176 |         text_value = (record.texto or "").lower()
+    |
+
+app/signals/detectors.py:182:101: E501 Line too long (115 > 100)
+    |
+182 | def _build_signal(establishment_id, tipo: str, valor: str, descricao: str, fonte: str, confianca: float) -> Signal:
+    |                                                                                                     ^^^^^^^^^^^^^^^ E501
+183 |     definition = SIGNAL_CATALOG[tipo]
+184 |     return Signal(
+    |
+
+app/signals/pipeline.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 |   """Signal detection pipeline for one establishment at a time."""
+ 2 |   
+ 3 | / from __future__ import annotations
+ 4 | | 
+ 5 | | from datetime import date, datetime, time, timezone
+ 6 | | from uuid import UUID
+ 7 | | 
+ 8 | | import structlog
+ 9 | | from sqlalchemy import select
+10 | | from sqlalchemy.ext.asyncio import AsyncSession
+11 | | 
+12 | | from app.db.models import Establishment, OfficialMention, Review, Signal
+13 | | from app.signals.detectors import (
+14 | |     detect_ausencia_pmoc,
+15 | |     detect_cnae_educacao,
+16 | |     detect_cnae_hospedagem,
+17 | |     detect_cnae_saude,
+18 | |     detect_evidencia_pmoc_encontrada,
+19 | |     detect_estabelecimento_grande,
+20 | |     detect_notificacao_visa_30d,
+21 | |     detect_notificacao_visa_historica,
+22 | |     detect_regiao_turistica,
+23 | |     detect_review_climatizacao,
+24 | | )
+25 | | 
+26 | | logger = structlog.get_logger()
+   | |_^ I001
+   |
+   = help: Organize imports
+
+app/signals/pipeline.py:47:101: E501 Line too long (118 > 100)
+   |
+45 |         detect_evidencia_pmoc_encontrada,
+46 |     ]
+47 |     signals = [signal for detector in detectors if (signal := detector(establishment, reviews, mentions)) is not None]
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^ E501
+48 |     fresh_signals = await _remove_today_duplicates(session, establishment_id, signals)
+49 |     for signal in fresh_signals:
+   |
+
+app/signals/pipeline.py:52:101: E501 Line too long (102 > 100)
+   |
+50 |         session.add(signal)
+51 |     await session.commit()
+52 |     logger.info("signals_generated", establishment_id=str(establishment_id), total=len(fresh_signals))
+   |                                                                                                     ^^ E501
+53 |     return fresh_signals
+   |
+
+app/signals/pipeline.py:57:101: E501 Line too long (101 > 100)
+   |
+56 | async def _load_establishment(session: AsyncSession, establishment_id: UUID) -> Establishment:
+57 |     result = await session.execute(select(Establishment).where(Establishment.id == establishment_id))
+   |                                                                                                     ^ E501
+58 |     establishment = result.scalars().first()
+59 |     if establishment is None:
+   |
+
+app/signals/pipeline.py:65:101: E501 Line too long (101 > 100)
+   |
+64 | async def _load_reviews(session: AsyncSession, establishment_id: UUID) -> list[Review]:
+65 |     result = await session.execute(select(Review).where(Review.establishment_id == establishment_id))
+   |                                                                                                     ^ E501
+66 |     return list(result.scalars().all())
+   |
+
+app/signals/pipeline.py:70:101: E501 Line too long (119 > 100)
+   |
+69 | async def _load_mentions(session: AsyncSession, establishment_id: UUID) -> list[OfficialMention]:
+70 |     result = await session.execute(select(OfficialMention).where(OfficialMention.establishment_id == establishment_id))
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^ E501
+71 |     return list(result.scalars().all())
+   |
+
+app/signals/pipeline.py:74:101: E501 Line too long (121 > 100)
+   |
+74 | async def _remove_today_duplicates(session: AsyncSession, establishment_id: UUID, signals: list[Signal]) -> list[Signal]:
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^ E501
+75 |     start_of_day = datetime.combine(date.today(), time.min, tzinfo=timezone.utc)
+76 |     result = await session.execute(
+   |
+
+app/signals/pipeline.py:75:68: UP017 [*] Use `datetime.UTC` alias
+   |
+74 | async def _remove_today_duplicates(session: AsyncSession, establishment_id: UUID, signals: list[Signal]) -> list[Signal]:
+75 |     start_of_day = datetime.combine(date.today(), time.min, tzinfo=timezone.utc)
+   |                                                                    ^^^^^^^^^^^^ UP017
+76 |     result = await session.execute(
+77 |         select(Signal.tipo).where(
+   |
+   = help: Convert to `datetime.UTC` alias
+
+tests/conftest.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 | / from __future__ import annotations
+ 2 | | 
+ 3 | | import asyncio
+ 4 | | import os
+ 5 | | from collections.abc import AsyncIterator
+ 6 | | from uuid import uuid4
+ 7 | | 
+ 8 | | import pytest
+ 9 | | import pytest_asyncio
+10 | | 
+11 | | from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
+12 | | from sqlalchemy.pool import StaticPool
+13 | | 
+14 | | from app.db.base import Base
+15 | | from app.db.models import Establishment, Signal
+16 | | 
+17 | | 
+18 | | os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://pmoc:pmoc@localhost:5432/pmoc_engine")
+   | |_^ I001
+   |
+   = help: Organize imports
+
+tests/conftest.py:11:101: E501 Line too long (101 > 100)
+   |
+ 9 | import pytest_asyncio
+10 | 
+11 | from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
+   |                                                                                                     ^ E501
+12 | from sqlalchemy.pool import StaticPool
+   |
+
+tests/integration/test_full_pipeline.py:35:101: E501 Line too long (102 > 100)
+   |
+33 |         "fonte_origem": "google_maps",
+34 |         "cnae_principal": "5510801",
+35 |         "reviews": [{"texto": "Ar condicionado com mofo e muito calor", "nota": 1.0, "autor": "Ana"}],
+   |                                                                                                     ^^ E501
+36 |     }
+   |
+
+tests/unit/test_collectors.py:14:101: E501 Line too long (109 > 100)
+   |
+12 | def test_extract_place_id_from_google_maps_url() -> None:
+13 |     collector = GoogleMapsCollector()
+14 |     assert collector._extract_place_id("https://www.google.com/maps/place/abc123!1sChIJ-test") == "ChIJ-test"
+   |                                                                                                     ^^^^^^^^^ E501
+   |
+
+tests/unit/test_collectors_visa.py:33:101: E501 Line too long (109 > 100)
+   |
+32 | @pytest.mark.asyncio
+33 | async def test_visa_foz_parses_html_and_uses_playwright_when_needed(monkeypatch: pytest.MonkeyPatch) -> None:
+   |                                                                                                     ^^^^^^^^^ E501
+34 |     static_html = """
+35 |     <html>
+   |
+
+tests/unit/test_collectors_visa.py:37:101: E501 Line too long (104 > 100)
+   |
+35 |     <html>
+36 |       <body>
+37 |         <article class="notice" data-name="Clínica Alfa" data-tipo="notificacao" data-date="2026-05-10">
+   |                                                                                                     ^^^^ E501
+38 |           Notificação sanitária por irregularidade
+39 |           <a href="/doc/1">link</a>
+   |
+
+tests/unit/test_collectors_visa.py:106:101: E501 Line too long (109 > 100)
+    |
+105 | @pytest.mark.asyncio
+106 | async def test_visa_foz_returns_empty_list_when_sources_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
+    |                                                                                                     ^^^^^^^^^ E501
+107 |     class FailingClient:
+108 |         async def get(self, url: str):
+    |
+
+tests/unit/test_collectors_visa.py:133:101: E501 Line too long (113 > 100)
+    |
+132 | @pytest.mark.asyncio
+133 | async def test_diario_oficial_parses_pdf_and_handles_unavailable_source(monkeypatch: pytest.MonkeyPatch) -> None:
+    |                                                                                                     ^^^^^^^^^^^^^ E501
+134 |     index_html = """
+135 |     <html><body>
+    |
+
+tests/unit/test_exporters.py:37:101: E501 Line too long (115 > 100)
+   |
+35 |     exporter = TxtExporter()
+36 |     output_path = tmp_path / "leads.txt"
+37 |     exporter.export([_lead(70, "alto", "Clínica Alpha"), _lead(97, "critico", "Hotel Iguassu Grand")], output_path)
+   |                                                                                                     ^^^^^^^^^^^^^^^ E501
+38 | 
+39 |     content = output_path.read_text(encoding="utf-8")
+   |
+
+tests/unit/test_exporters.py:53:101: E501 Line too long (133 > 100)
+   |
+52 |     content = output_path.read_text(encoding="utf-8")
+53 |     assert "id,nome,cnpj,telefone,categoria,logradouro,bairro,cidade,score,nivel_risco,motivos,versao_regras,exportado_em" in content
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+54 |     assert "notificacao_visa_30d:40 | cnae_hospedagem:20" in content
+   |
+
+tests/unit/test_exporters.py:58:101: E501 Line too long (116 > 100)
+   |
+57 | @pytest.mark.asyncio
+58 | async def test_run_export_records_exports_and_returns_path(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+   |                                                                                                     ^^^^^^^^^^^^^^^^ E501
+59 |     leads = [_lead(97, "critico", "Hotel Iguassu Grand")]
+   |
+
+tests/unit/test_exporters.py:76:101: E501 Line too long (116 > 100)
+   |
+75 |     monkeypatch.setattr("app.exporters.pipeline.get_ranked_leads", fake_get_ranked_leads)
+76 |     monkeypatch.setattr("app.exporters.pipeline.get_settings", lambda: SimpleNamespace(TARGET_CITY="Foz do Iguaçu"))
+   |                                                                                                     ^^^^^^^^^^^^^^^^ E501
+77 |     monkeypatch.chdir(tmp_path)
+   |
+
+tests/unit/test_normalizers.py:82:101: E501 Line too long (107 > 100)
+   |
+80 |     deduplicator = EstablishmentDeduplicator()
+81 | 
+82 |     duplicate = await deduplicator.find_duplicate(session, "Clinica Sao Lucas", "11.111.111/1111-11", None)
+   |                                                                                                     ^^^^^^^ E501
+83 | 
+84 |     assert duplicate is None
+   |
+
+tests/unit/test_normalizers.py:89:101: E501 Line too long (112 > 100)
+   |
+88 | @pytest.mark.asyncio
+89 | async def test_normalize_establishment_creates_new_record_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
+   |                                                                                                     ^^^^^^^^^^^^ E501
+90 |     session = AsyncMock()
+91 |     session.commit = AsyncMock()
+   |
+
+tests/unit/test_scoring.py:66:101: E501 Line too long (101 > 100)
+   |
+64 | @pytest.mark.parametrize(
+65 |     ("score_value", "expected_level"),
+66 |     [(30, "baixo"), (31, "moderado"), (60, "moderado"), (61, "alto"), (80, "alto"), (81, "critico")],
+   |                                                                                                     ^ E501
+67 | )
+68 | def test_level_boundaries(score_value: int, expected_level: str) -> None:
+   |
+
+tests/unit/test_signals.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 | / from __future__ import annotations
+ 2 | | 
+ 3 | | from datetime import date, timedelta
+ 4 | | from types import SimpleNamespace
+ 5 | | from uuid import uuid4
+ 6 | | 
+ 7 | | import pytest
+ 8 | | 
+ 9 | | from app.db.models import Establishment, OfficialMention, Review, Signal
+10 | | from app.signals.detectors import (
+11 | |     detect_ausencia_pmoc,
+12 | |     detect_cnae_educacao,
+13 | |     detect_cnae_hospedagem,
+14 | |     detect_cnae_saude,
+15 | |     detect_evidencia_pmoc_encontrada,
+16 | |     detect_estabelecimento_grande,
+17 | |     detect_notificacao_visa_30d,
+18 | |     detect_notificacao_visa_historica,
+19 | |     detect_regiao_turistica,
+20 | |     detect_review_climatizacao,
+21 | | )
+22 | | from app.signals.pipeline import run_signal_detection
+23 | | 
+24 | | 
+25 | | def _establishment(**overrides: object) -> Establishment:
+   | |_^ I001
+26 |       payload = {
+27 |           "id": uuid4(),
+   |
+   = help: Organize imports
+
+tests/unit/test_signals.py:4:19: F401 [*] `types.SimpleNamespace` imported but unused
+  |
+3 | from datetime import date, timedelta
+4 | from types import SimpleNamespace
+  |                   ^^^^^^^^^^^^^^^ F401
+5 | from uuid import uuid4
+  |
+  = help: Remove unused import: `types.SimpleNamespace`
+
+tests/unit/test_signals.py:44:101: E501 Line too long (136 > 100)
+   |
+43 | def _mention(texto: str, data_publicacao: date) -> OfficialMention:
+44 |     return OfficialMention(establishment_id=uuid4(), fonte="visa_foz", tipo="notificacao", texto=texto, data_publicacao=data_publicacao)
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+   |
+
+tests/unit/test_signals.py:63:101: E501 Line too long (114 > 100)
+   |
+62 | def test_detect_review_climatizacao_returns_signal() -> None:
+63 |     signal = detect_review_climatizacao(_establishment(), [_review("O quarto estava com mofo e cheiro ruim")], [])
+   |                                                                                                     ^^^^^^^^^^^^^^ E501
+64 |     assert signal is not None and signal.tipo == "review_climatizacao_negativa"
+   |
+
+tests/unit/test_signals.py:72:101: E501 Line too long (123 > 100)
+   |
+71 | def test_detect_notificacao_visa_30d_returns_signal() -> None:
+72 |     signal = detect_notificacao_visa_30d(_establishment(), [], [_mention("Notificação", date.today() - timedelta(days=2))])
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^ E501
+73 |     assert signal is not None and signal.tipo == "notificacao_visa_30d"
+   |
+
+tests/unit/test_signals.py:77:101: E501 Line too long (130 > 100)
+   |
+76 | def test_detect_notificacao_visa_historica_returns_signal() -> None:
+77 |     signal = detect_notificacao_visa_historica(_establishment(), [], [_mention("Notificação", date.today() - timedelta(days=60))])
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E501
+78 |     assert signal is not None and signal.tipo == "notificacao_visa_historica"
+   |
+
+tests/unit/test_signals.py:102:101: E501 Line too long (102 > 100)
+    |
+101 | def test_detect_evidencia_pmoc_encontrada_returns_signal() -> None:
+102 |     signal = detect_evidencia_pmoc_encontrada(_establishment(site="https://example.com/pmoc"), [], [])
+    |                                                                                                     ^^ E501
+103 |     assert signal is not None and signal.tipo == "evidencia_pmoc_encontrada"
+    |
+
+tests/unit/test_signals.py:119:30: UP037 [*] Remove quotes from type annotation
+    |
+117 |             self._values = values
+118 | 
+119 |         def scalars(self) -> "FakeResult":
+    |                              ^^^^^^^^^^^^ UP037
+120 |             return self
+    |
+    = help: Remove quotes
+
+tests/unit/test_signals.py:164:101: E501 Line too long (102 > 100)
+    |
+162 |         ]
+163 | 
+164 |     monkeypatch.setattr("app.signals.pipeline._remove_today_duplicates", fake_remove_today_duplicates)
+    |                                                                                                     ^^ E501
+165 | 
+166 |     signals = await run_signal_detection(session, establishment_id)
+    |
+
+Found 109 errors.
+[*] 21 fixable with the `--fix` option.

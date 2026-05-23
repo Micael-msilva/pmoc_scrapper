@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pmoc_engine}
+      POSTGRES_USER: ${POSTGRES_USER:-pmoc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pmoc}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pmoc} -d ${POSTGRES_DB:-pmoc_engine}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tor:
+    image: dperson/torproxy:latest
+    environment:
+      PASSWORD: ${TOR_PASSWORD:-changeme}
+    ports:
+      - "9050:9050"
+      - "9051:9051"
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      tor:
+        condition: service_started
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://pmoc:pmoc@postgres:5432/pmoc_engine}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      RULES_VERSION: ${RULES_VERSION:-v1.0.0}
+      TARGET_CITY: ${TARGET_CITY:-Foz do Iguaçu}
+      TARGET_STATE: ${TARGET_STATE:-PR}
+      COLLECTION_TARGET_NEW: ${COLLECTION_TARGET_NEW:-20}
+      COLLECTION_MAX_ROUNDS: ${COLLECTION_MAX_ROUNDS:-6}
+      PIPELINE_INTERVAL_MINUTES: ${PIPELINE_INTERVAL_MINUTES:-60}
+      TOR_PASSWORD: ${TOR_PASSWORD:-changeme}
+      TOR_PROXY_HOST: ${TOR_PROXY_HOST:-tor}
+      TOR_PROXY_PORT: ${TOR_PROXY_PORT:-9050}
+      TOR_CONTROL_HOST: ${TOR_CONTROL_HOST:-tor}
+      TOR_CONTROL_PORT: ${TOR_CONTROL_PORT:-9051}
+    volumes:
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

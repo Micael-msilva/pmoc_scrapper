@@ -1,0 +1,21 @@
+========================================
+PMOC INTELLIGENCE ENGINE — LEADS
+Gerado em: 2026-05-21 23:57:57 UTC
+Cidade: Foz do Iguaçu/PR
+Versão regras: v1.0.0
+Total críticos: 0 | Total altos: 0
+========================================
+
+[MODERADO] Score: 55
+Nome: GENUSCLIN FOZ - CLINICA DE MEDICINA E SEGURANÇA DO TRABALHO
+CNPJ: -
+Telefone: (45) 3029-6444
+Endereço: - — -
+Categoria: clínicas
+
+Motivos:
+  (+15) Review climatização negativa
+  (+30) Ausência de evidência pública de PMOC
+  (+10) Estabelecimento grande
+
+----------------------------------------
